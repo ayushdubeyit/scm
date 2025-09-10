@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
+>
+  <head>
+    <title>About | Smart Contact Manager</title>
+  </head>
+  <body>
+    <div id="content" class="py-16">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">About Smart Contact Manager</h1>
+        <p class="text-gray-700 mb-6">Smart Contact Manager helps you centralize and organize your personal and professional connections with speed, security, and simplicity.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="p-6 bg-white rounded-lg shadow">
+            <h2 class="text-xl font-semibold mb-2">Our Mission</h2>
+            <p class="text-gray-600">Make managing contacts effortless—so you can spend more time building relationships and less time searching for information.</p>
+          </div>
+          <div class="p-6 bg-white rounded-lg shadow">
+            <h2 class="text-xl font-semibold mb-2">What We Offer</h2>
+            <ul class="list-disc list-inside text-gray-600 space-y-1">
+              <li>Clean UI and fast search</li>
+              <li>Secure authentication (OAuth ready)</li>
+              <li>Profile and contact images</li>
+              <li>Email integration</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <h2 class="text-2xl font-semibold mb-2">Tech Stack</h2>
+          <p class="text-gray-600">Spring Boot 3, Thymeleaf, Spring Security, JPA/Hibernate, MySQL, Tailwind CSS.</p>
+        </div>
+
+        <div class="mt-10">
+          <a th:href="@{'/services'}" class="text-blue-600 hover:underline">Explore our Services →</a>
+        </div>
+      </div>
+    </div>
+    <script>
+      console.log("about page");
+    </script>
+  </body>
+</html>

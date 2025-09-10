@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${loggedInUser.name} + ' | SCM'">Profile Page</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-gray-100">
+  <div id="content">
+    <!-- sidebar -->
+    <div th:if="${loggedInUser}">
+      <div th:replace="user/sidebar :: sidebar"></div>
+    </div>
+
+    <div class="sm:pl-64 pt-20" style="height: 1000px">
+      <div class="flex items-center justify-center md:pt-32 flex-col">
+        <!--  profile card -->
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg max-w-2xl w-full">
+          <div class="flex flex-col items-center">
+
+            <!-- SUCCESS / ERROR MESSAGE -->
+            <div th:if="${sessionMessage}" 
+                 class="mb-4 px-4 py-2 rounded-lg shadow text-white"
+                 th:classappend="${sessionMessage.contains('successfully') ? 'bg-green-500' : 'bg-red-500'}"
+                 th:text="${sessionMessage}">
+            </div>
+
+            <!-- profile image with dynamic path -->
+            <div class="relative">
+                <img th:src="${loggedInUser.profilePic != null and !loggedInUser.profilePic.isEmpty()} ? 
+                              '/uploads/' + ${loggedInUser.profilePic} : 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijc1IiByPSIzMCIgZmlsbD0iIzlDQTNBRiIvPgo8cGF0aCBkPSJNNTAgMTY1QzUwIDE0Mi45MDkgNjcuOTA5IDEyNSA5MCAxMjVIMTEwQzEzMi4wOTEgMTI1IDE1MCAxNDIuOTA5IDE1MCAxNjVWMTc1SDUwVjE2NVoiIGZpbGw9IiM5Q0EzQUYiLz4KPC9zdmc+'"
+                     alt="Profile Photo"
+                     class="w-44 h-44 rounded-full shadow-lg object-cover mb-4"
+                     id="profileImage">
+                
+                <!-- Upload form -->
+                <form th:action="@{/user/upload-profile-pic}" method="post" enctype="multipart/form-data" 
+                      class="absolute bottom-0 right-0">
+                    <label for="profilePic" class="cursor-pointer">
+                        <div class="bg-blue-500 hover:bg-blue-600 text-white rounded-full p-2 shadow-lg">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                      d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                      d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                    </label>
+                    <input type="file" id="profilePic" name="profilePic" accept="image/*" 
+                           class="hidden" onchange="this.form.submit()">
+                </form>
+            </div>
+
+            <!-- user info -->
+            <h2 class="text-2xl font-semibold mb-2" th:text="${loggedInUser.name}">User Name</h2>
+            <p class="text-gray-600 mb-2" th:text="${loggedInUser.email}">user.email@example.com</p>
+            <p class="text-gray-600 mb-2" th:text="${loggedInUser.phoneNumber}">123-456-7890</p>
+            <p class="text-gray-600 mb-4 text-center" th:text="${loggedInUser.about}">About the user...</p>
+
+            <div class="w-full flex justify-between">
+              <p class="text-sm text-gray-500">
+                Email Verified:
+                <span class="font-medium text-gray-700" id="email-verified"
+                      th:text="${loggedInUser.emailVerified ? 'YES' : 'NO'}">No</span>
+              </p>
+              <p class="text-sm text-gray-500">
+                Phone Verified:
+                <span class="font-medium text-gray-700" id="phone-verified"
+                      th:text="${loggedInUser.phoneVerified ? 'YES' : 'NO'}">No</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

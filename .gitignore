@@ -1,0 +1,14 @@
+﻿# build output
+target/
+
+# log files
+*.log
+
+# IDE configs
+.idea/
+.vscode/
+
+# application.properties should not be tracked
+src/main/resources/application.properties
+
+

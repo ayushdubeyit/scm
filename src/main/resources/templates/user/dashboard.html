@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
+>
+  <head>
+    <title data-th-text="${loggedInUser.name}+' |  Dashboard'">
+      Dashboard
+    </title>
+  </head>
+  <body>
+    <div id="content">
+      <!-- sidebar -->
+      <div th:if="${loggedInUser}">
+        <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+      </div>
+
+      <div class="sm:pl-64 pt-20 pb-12">
+        <div class="container mx-auto px-4">
+          <!-- Greeting -->
+          <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">
+              Hello, <span data-th-text="${loggedInUser.name}">User</span>
+            </h1>
+            <p class="text-gray-600">Welcome back to your Smart Contact Manager dashboard.</p>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white rounded-lg shadow p-6">
+              <div class="text-gray-500">Total Contacts</div>
+              <div class="text-3xl font-semibold"
+                   data-th-text="${loggedInUser.contacts != null} ? ${#lists.size(loggedInUser.contacts)} : 0">0</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+              <div class="text-gray-500">Email</div>
+              <div class="text-lg font-medium truncate" data-th-text="${loggedInUser.email}">user@example.com</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+              <div class="text-gray-500">Phone</div>
+              <div class="text-lg font-medium" data-th-text="${loggedInUser.phoneNumber}">N/A</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="bg-blue-50 rounded-lg p-6 mb-10">
+            <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+            <div class="flex flex-wrap gap-3">
+              <a data-th-href="@{'/user/contacts/add'}"
+                 class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Add Contact</a>
+              <a data-th-href="@{'/user/contacts'}"
+                 class="px-4 py-2 rounded bg-gray-200 text-gray-800 hover:bg-gray-300">View Contacts</a>
+              <a data-th-href="@{'/user/profile'}"
+                 class="px-4 py-2 rounded bg-gray-200 text-gray-800 hover:bg-gray-300">View Profile</a>
+            </div>
+          </div>
+
+          <!-- Recent Contacts -->
+          <div class="bg-white rounded-lg shadow">
+            <div class="p-6 border-b">
+              <h2 class="text-xl font-semibold">Recent Contacts</h2>
+              <p class="text-gray-500 text-sm">Showing your latest added contacts</p>
+            </div>
+            <div class="divide-y" th:if="${loggedInUser.contacts != null and #lists.size(loggedInUser.contacts) > 0}">
+              <div class="p-4 flex items-center justify-between"
+                   th:each="c, iter : ${loggedInUser.contacts}"
+                   th:if="${iter.index} < 5">
+                <div>
+                  <div class="font-medium" th:text="${c.name}">Contact Name</div>
+                  <div class="text-sm text-gray-600" th:text="${c.email}">email@example.com</div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <a data-th-href="@{'/user/contacts/view/' + ${c.id}}"
+                     class="text-blue-600 hover:underline">View</a>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 text-gray-500" th:if="${loggedInUser.contacts == null or #lists.size(loggedInUser.contacts) == 0}">
+              No contacts yet. Start by adding your first contact.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      console.log("dashboard page loaded");
+    </script>
+  </body>
+</html>

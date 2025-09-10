@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
+>
+  <head>
+    <title>Contact Us</title>
+  </head>
+  <body>
+    <div id="content" class="py-16">
+      <div class="container mx-auto px-4 max-w-3xl">
+        <h1 class="text-3xl font-bold mb-2">Contact Us</h1>
+        <p class="text-gray-600 mb-6">Have a question or feedback? Send us a message and we’ll get back to you.</p>
+
+        <div data-th-replace="message::messagebox"></div>
+
+        <form method="post" data-th-action="@{'/contact'}" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Your Name</label>
+              <input name="name" type="text" required class="mt-1 w-full border rounded px-3 py-2" placeholder="John Doe"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Your Email</label>
+              <input name="email" type="email" required class="mt-1 w-full border rounded px-3 py-2" placeholder="john@example.com"/>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Subject</label>
+            <input name="subject" type="text" required class="mt-1 w-full border rounded px-3 py-2" placeholder="Subject"/>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Message</label>
+            <textarea name="message" rows="6" required class="mt-1 w-full border rounded px-3 py-2" placeholder="Write your message..."></textarea>
+          </div>
+          <div>
+            <button type="submit" class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script>
+      console.log("Contact page");
+    </script>
+  </body>
+</html>
